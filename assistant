@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+define('APP_PATH', __DIR__);
+
+require APP_PATH . '/vendor/autoload.php';
+
+$filePath = $argv[1];
+
+if ($filePath === 'migrate') {
+    require APP_PATH . '/bin/migrate.php';
+} elseif ($filePath === 'seeder') {
+    require APP_PATH . '/bin/seeder.php';
+} else {
+    echo "Доступные команды: migrate, seeder\n";
+}
